@@ -1,0 +1,1749 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Portfolio CHABANE Selma</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Bahnschrift SemiCondensed', sans-serif;
+        }
+
+        section {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        html {
+            scroll-behavior: smooth;
+
+        }
+
+        body {
+
+            background:
+                linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
+                url("image/image.png");
+
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            color: white;
+            overflow-x: hidden;
+            transition: 0.4s;
+            font-family: 'Poppins', sans-serif;
+
+        }
+
+        .container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            width: 300px;
+            height: 100vh;
+            position: fixed;
+            left: 0;
+            top: 0;
+            padding: 25px 25px 25px 40px;
+
+            background: rgba(255, 255, 255, 0.05);
+
+            backdrop-filter: blur(15px);
+
+            border-right: 1px solid rgba(255, 255, 255, 0.1);
+
+            overflow-y: auto;
+        }
+
+        .theme-switch {
+            width: 70px;
+            margin-left: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+            border-radius: 25px;
+            cursor: pointer;
+        }
+
+        .profile-card {
+            margin-top: 20px;
+            text-align: center;
+            padding: 20px;
+            border-radius: 20px;
+            background: rgba(158, 118, 118, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .profile-card h2 {
+            color: #ffffff;
+            font-size: 35px;
+        }
+
+        .profile-card p {
+            margin-top: 15px;
+            font-size: 18px;
+        }
+
+        nav {
+            margin-top: 30px;
+        }
+
+        .menu {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-decoration: none;
+            color: rgb(255, 255, 255);
+            margin-bottom: 15px;
+            padding: 15px;
+            border-radius: 15px;
+            background: rgba(227, 217, 217, 0.05);
+            margin-left: 20px;
+            /* ou 15px / 20px selon ton goût */
+            transition: 0.3s;
+        }
+
+        .menu:hover {
+            transform: translateX(5px);
+        }
+
+        .menu.active {
+            background: rgba(54, 214, 192, 0.2);
+            color: #36d6c0;
+            font-weight: 600;
+        }
+
+        .main {
+            margin-left: 300px;
+            width: calc(100% - 300px);
+            flex: 1;
+            min-width: 0;
+        }
+
+        /* HERO */
+
+        .hero {
+
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            background-image:
+                linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.35)),
+                url("image/image.jpg");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+
+        }
+
+        .hero h1 {
+            font-size: 90px;
+            color: #ffffff;
+        }
+
+        .hero h2 {
+            font-size: 50px;
+            margin-top: 15px;
+        }
+
+        /* SECTIONS */
+
+        section {
+            min-height: 100vh;
+            padding: 100px;
+        }
+
+        section h2 {
+            font-size: 45px;
+            color: #ffffff;
+            margin-bottom: 20px;
+        }
+
+        .card {
+
+            padding: 30px;
+            border-radius: 20px;
+            background: rgba(234, 228, 228, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        /* LIGHT MODE */
+
+        .light-mode {
+            background: #6f7c7a;
+            color: #3e3131;
+        }
+
+        .light-mode .sidebar {
+            background: rgb(96, 92, 92);
+        }
+
+        .light-mode .menu {
+            color: #000000;
+        }
+
+        .light-mode .profile-card {
+            background: #6d6f6f;
+        }
+
+        .light-mode .card {
+            background: rgb(152, 136, 136);
+        }
+
+        .light-mode .hero h2 {
+            color: #000000;
+        }
+
+        .light-mode .theme-switch {
+            color: #222;
+        }
+
+        @media(max-width:900px) {
+
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+            }
+
+            .main {
+                margin-left: 0;
+                width: 100%;
+            }
+
+            .hero h1 {
+                font-size: 50px;
+            }
+
+            .hero h2 {
+                font-size: 25px;
+            }
+
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+        <aside class="sidebar">
+            <div class="theme-switch" id="themeBtn">
+                <i class="fa-solid fa-sun"></i>
+                <i class="fa-solid fa-moon"></i>
+            </div>
+
+            <div class="profile-card">
+                <h2>Portfolio </h2>
+                <p>
+                    BTS SIO
+                    Option SISR
+                </p>
+            </div>
+
+            <nav>
+
+                <a href="#accueil" class="menu active">
+                    <i class="fa-solid fa-house"></i>
+                    Accueil
+                </a>
+
+                <a href="#profil" class="menu">
+                    <i class="fa-solid fa-user"></i>
+                    Profil
+                </a>
+
+                <a href="#Parcours" class="menu">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                    Parcours
+                </a>
+
+                <a href="#competences" class="menu">
+                    <i class="fa-solid fa-screwdriver-wrench"></i>
+                    Compétences
+                </a>
+
+                <a href="#projets" class="menu">
+                    <i class="fa-solid fa-code"></i>
+                    Projets
+                </a>
+
+                <a href="#contact" class="menu">
+                    <i class="fa-solid fa-envelope"></i>
+                    Contact
+                </a>
+
+            </nav>
+
+        </aside>
+
+        <main class="main">
+
+            <section class="hero" id="accueil">
+
+                <div class="blob blob1"></div>
+                <div class="blob blob2"></div>
+                <div class="blob blob3"></div>
+
+                <div class="hero-text">
+                    <h2>Bonjour , C'est CHABANE Selma</h2>
+
+                    <p>
+                        Bienvenue sur mon portfolio.<br><br>
+                        Actuellement étudiante en BTS Services Informatiques aux Organisations (SIO),
+                        option Solutions d'Infrastructure, Systèmes et Réseaux (SISR).<br><br>
+                        Ce portfolio présente mon parcours, mes compétences ainsi que les projets
+                        réalisés au cours de ma formation.
+                    </p>
+                </div>
+
+                <style>
+                    .hero-text {
+                        background: rgba(234, 228, 228, 0.08);
+                        padding: 40px;
+                        border-radius: 20px;
+                        max-width: 700px;
+                        margin: auto;
+                        text-align: center;
+
+                        backdrop-filter: blur(10px);
+                        border: 1px solid rgba(255, 255, 255, 0.2);
+
+                        animation: fadeIn 1.2s ease-in-out;
+                    }
+
+                    .hero-text h2 {
+                        font-size: 40px;
+                        margin-bottom: 20px;
+                        color: #ffffff;
+                    }
+
+                    .hero-text p {
+                        font-size: 18px;
+                        line-height: 1.6;
+                        color: #f1f1f1;
+                    }
+
+                    @keyframes fadeIn {
+                        from {
+                            opacity: 0;
+                            transform: translateY(20px);
+                        }
+
+                        to {
+                            opacity: 1;
+                            transform: translateY(0);
+                        }
+                    }
+                </style>
+                <div class="photo">
+                    <img src="image/4.jpg" alt="photo">
+                </div>
+
+                <style>
+                    .photo {
+                        display: flex;
+                        justify-content: center;
+                        align-items: center;
+                        width: 100%;
+                        margin-top: 20px;
+                    }
+
+                    .photo img {
+                        width: 260px;
+                        height: 350px;
+                        border-radius: 20px;
+                        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+                    }
+                </style>
+            </section>
+
+            <section id="profil">
+
+                <h2>À propos de moi :</h2>
+
+                <div class="profil-box">
+
+
+                    <div class="profil-text">
+
+
+                        <p>
+                            Je m'appelle CHABANE Selma. J'ai <span>19 ans</span> et je suis actuellement étudiante en
+                            première année
+                            licence en informatique à <span>H3 Hitema</span>, en préparant un
+                            <span>BTS SIO option SISR</span>.
+                        </p>
+
+                        <p>
+                            Après une première année en informatique à l'USTHB en Algérie,
+                            j'ai découvert différents domaines comme l'algorithmique,
+                            la programmation, l'analyse et le développement web.
+                        </p>
+
+                        <p>
+                            Au fil du temps, je me suis rendu compte que les nouvelles technologies, comme l’IA, la
+                            création de sites web ou applications,
+                            sont devenues accessibles à presque tout le monde. Cela m’a donné envie de me tourner vers
+                            la
+                            <span>cybersécurité réseau</span> , pour acquérir plus d’expérience technique et
+                            professionnelle.<br><br>
+                            J’ai choisi cette spécialisation afin de contribuer à la protection des systèmes
+                            d’information, des personnes et des organisations face aux cyberattaques et aux différentes
+                            formes de
+                            <span>cybercriminalité</span>.
+                        </p>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <style>
+                #profil {
+                    padding: 50px 8%;
+                }
+
+                #profil h2 {
+                    color: #ffffff;
+                    font-size: 45px;
+                    font-weight: 800;
+                    margin-bottom: 17px;
+                    text-align: left;
+                }
+
+                .profil-box {
+                    max-width: 1000px;
+                    margin: auto;
+
+                    display: flex;
+                    align-items: center;
+                    gap: 40px;
+
+
+                    backdrop-filter: blur(8px);
+
+                    border-radius: 30px;
+                    padding: 10px;
+
+                    border: 1px solid rgba(183, 141, 141, 0.1);
+
+                    box-shadow:
+                        0 10px 40px rgba(0, 0, 0, 0.4);
+                    background: url("image/5.png") center center/cover no-repeat;
+
+                    padding: 40px;
+                    border-radius: 25px;
+
+                    color: white;
+                    position: relative;
+                    overflow: hidden;
+                }
+
+                .profil-img {
+                    flex: 1;
+                }
+
+
+                .profil-text {
+                    flex: 1.4;
+                }
+
+
+
+                .profil-text p {
+                    color: rgba(255, 255, 255, 0.9);
+                    line-height: 1.9;
+                    margin-bottom: 18px;
+                    font-size: 19.8px;
+                }
+
+                .profil-text span {
+                    color: #92e1f5;
+                    font-weight: 700;
+                }
+
+                @media(max-width:900px) {
+
+                    .profil-box {
+                        flex-direction: column;
+                        text-align: center;
+                    }
+
+                    #profil h2 {
+                        font-size: 40px;
+                    }
+
+                    .profil-text h3 {
+                        font-size: 28px;
+                    }
+                }
+
+
+
+                .profil-box::before {
+                    content: "";
+                    position: absolute;
+                    inset: 0;
+                    background: rgba(42, 33, 33, 0.622);
+                }
+
+                .profil-box p {
+                    position: relative;
+                    z-index: 1;
+                }
+            </style>
+            <section id="Parcours">
+
+
+                <h2>
+                    Diplômes et Formations :
+
+                </h2>
+                <div class="timeline">
+                    <div class="formation">
+
+                        <div class="point">
+                            <img src="image/6.png" alt="Dubernard">
+                        </div>
+
+                        <div class="contenu">
+                            <h3>Stage en entreprise</h3>
+                            <p>Entreprise Dubernard</p>
+                            <div class="date">30 mars 2026 - 13 mai 2026</div>
+                        </div>
+
+                        <div class="lieu">
+                            Bezons, France
+                        </div>
+
+                    </div>
+
+                    <div class="formation">
+
+                        <div class="point">
+                            <img src="image/3.jpg" alt="H3 Hitema">
+                        </div>
+
+                        <div class="contenu">
+                            <h3>Première année BTS SIO SISR</h3>
+                            <p>L'école d'informatique H3 Hitema</p>
+                            <div class="date">2025 - 2026</div>
+                        </div>
+
+                        <div class="lieu">
+                            Paris, France
+                        </div>
+
+                    </div>
+
+                    <div class="formation">
+
+                        <div class="point">
+                            <img src="image/1.jpg" alt="USTHB">
+                        </div>
+
+                        <div class="contenu">
+                            <h3>Licence 1 en informatique</h3>
+                            <p>Université des Sciences et de la Technologie Houari Boumediene</p>
+                            <div class="date">2024 - 2025</div>
+                        </div>
+
+                        <div class="lieu">
+                            Alger, Algérie
+                        </div>
+
+                    </div>
+
+                    <div class="formation">
+
+                        <div class="point">
+                            <img src="image/2.jpg" alt="Lycée">
+                        </div>
+
+                        <div class="contenu">
+                            <h3>Baccalauréat scientifique</h3>
+                            <p>Lycée Dahmani Mohamed</p>
+                            <div class="date">2023 - 2024</div>
+                            <p class="mention">Mention Très Bien : 16,67</p>
+                        </div>
+
+                        <div class="lieu">
+                            Tizi Ouzou, Algérie
+                        </div>
+
+                    </div>
+
+                </div>
+            </section>
+            <style>
+                .timeline {
+                    position: relative;
+                    padding-left: 70px;
+                }
+
+                #Parcours {
+                    text-align: left;
+                    padding: 50px 8%;
+                    color: #ffffff;
+                    font-size: 30px;
+                    font-weight: 600;
+                    margin-bottom: 17px;
+                }
+
+
+
+                #Parcours h2 {
+                    margin-top: 0;
+                    padding-top: 0;
+                }
+
+                .timeline::before {
+                    content: "";
+                    position: absolute;
+                    left: 24px;
+                    top: 0;
+                    width: 5px;
+                    height: 100%;
+                    background: rgba(255, 255, 255, 0.2);
+                }
+
+                .formation {
+                    position: relative;
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: flex-start;
+                    margin-bottom: 40px;
+                    gap: 20px;
+                }
+
+                .Parcours {
+                    gap: 0px;
+                }
+
+                .point {
+                    position: absolute;
+                    left: -78px;
+                    top: 0;
+                    width: 65px;
+                    height: 60px;
+                    border-radius: 100%;
+                    overflow: hidden;
+                    background: white;
+
+
+                }
+
+                .point img {
+                    width: 95%;
+                    height: 80%;
+                    object-fit: contain;
+                }
+
+                .contenu {
+                    flex: 1;
+                }
+
+                .contenu h3 {
+                    margin: 0;
+                    color: #ffffff;
+                    font-size: 26px;
+                }
+
+
+                .contenu p {
+                    margin: 6px 0;
+                    color: #ffffff;
+                    font-size: 20px;
+                }
+
+                .date {
+                    font-weight: bold;
+                    font-style: italic;
+                    font-size: 18px;
+                }
+
+                .mention {
+                    color: #ffffff;
+                }
+
+                .lieu {
+                    min-width: 250px;
+                    text-align: center;
+                    font-weight: bold;
+                    font-style: italic;
+                    font-size: 18px;
+                    color: #ffffff;
+                }
+
+                @media(max-width:768px) {
+
+                    .formation {
+                        flex-direction: column;
+                    }
+
+                    .lieu {
+                        text-align: left;
+                        min-width: auto;
+                    }
+                }
+            </style>
+
+
+            <section id="competences">
+
+                <h2 class="title">Ce que je maîtrise :</h2>
+                <!-- LANGUES + ATOUTS -->
+
+                <div class="top-grid">
+                    <div class="info-card">
+
+                        <h3>LANGUES</h3>
+                        <div class="tags">
+
+                            <span>Français</span>
+
+                            <span>Anglais</span>
+
+                            <span>Arabe</span>
+
+                            <span>Kabyle</span>
+
+                            <span>Chinois</span>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="info-card">
+
+                        <h3>ATOUTS</h3>
+                        <div class="tags">
+
+                            <span>Autonomie</span>
+
+                            <span>Esprit d'équipe</span>
+
+                            <span>Sport</span>
+
+                            <span>Bénévolat</span>
+
+                        </div>
+
+                    </div>
+
+
+
+                </div>
+                <!-- COMPÉTENCES -->
+
+                <div class="skills-grid">
+
+                    <!-- SUPPORT -->
+
+                    <div class="skill-column">
+
+                        <h3> Support & Virtualisation</h3>
+                        <div class="skill">
+
+                            <span>GLPI / FreshDesk</span>
+
+                            <span>Débutante</span>
+
+                        </div>
+
+                        <div class="bar">
+
+                            <div class="fill fill-40"></div>
+
+                        </div>
+                        <div class="skill">
+
+                            <span>TeamViewer / AnyDesk / RDP</span>
+
+                            <span>Intermédiaire</span>
+
+                        </div>
+
+                        <div class="bar">
+
+                            <div class="fill fill-70"></div>
+
+                        </div>
+
+                        <div class="skill">
+
+                            <span>VMware / VirtualBox / Hyper-V</span>
+
+                            <span>Intermédiaire</span>
+
+                        </div>
+
+                        <div class="bar">
+
+                            <div class="fill fill-70"></div>
+
+                        </div>
+                        <div class="skill">
+
+                            <span>Active Directory</span>
+
+                            <span>Débutante</span>
+
+                        </div>
+
+                        <div class="bar">
+
+                            <div class="fill fill-40"></div>
+
+                        </div>
+                    </div>
+
+
+
+                    <!-- SYSTEMES -->
+
+                    <div class="skill-column">
+
+                        <h3> Systèmes & Réseau</h3>
+                        <div class="skill">
+
+                            <span>Linux</span>
+
+                            <span>Débutante</span>
+
+                        </div>
+
+
+
+                        <div class="bar">
+
+                            <div class="fill fill-40"></div>
+
+                        </div>
+
+
+
+                        <div class="skill">
+
+                            <span>Windows Server / Win10-11</span>
+
+                            <span>Intermédiaire</span>
+
+                        </div>
+
+
+
+                        <div class="bar">
+
+                            <div class="fill fill-70"></div>
+
+                        </div>
+
+
+
+                        <div class="skill">
+
+                            <span>Packet Tracer / Filius</span>
+
+                            <span>Débutante</span>
+
+                        </div>
+
+
+
+                        <div class="bar">
+
+                            <div class="fill fill-40"></div>
+
+                        </div>
+
+
+
+                        <div class="skill">
+
+                            <span>IP / VLAN / DNS / SSH</span>
+
+                            <span>Intermédiaire</span>
+
+                        </div>
+
+
+
+                        <div class="bar">
+
+                            <div class="fill fill-70"></div>
+
+                        </div>
+
+
+
+                    </div>
+
+
+
+                    <!-- DEV -->
+
+                    <div class="skill-column">
+
+
+
+                        <h3> Développement & Outils</h3>
+
+
+
+                        <div class="skill">
+
+                            <span>HTML / CSS</span>
+
+                            <span>Intermédiaire</span>
+
+                        </div>
+
+
+
+                        <div class="bar">
+
+                            <div class="fill fill-70"></div>
+
+                        </div>
+
+
+
+                        <div class="skill">
+
+                            <span>C / Python</span>
+
+                            <span>Débutante</span>
+
+                        </div>
+
+
+
+                        <div class="bar">
+
+                            <div class="fill fill-40"></div>
+
+                        </div>
+
+
+
+                        <div class="skill">
+
+                            <span>Git</span>
+
+                            <span>Débutante</span>
+
+                        </div>
+
+
+
+                        <div class="bar">
+
+                            <div class="fill fill-40"></div>
+
+                        </div>
+
+
+
+                        <div class="skill">
+
+                            <span>VS Code / Code:Blocks</span>
+
+                            <span>Débutante</span>
+
+                        </div>
+
+
+
+                        <div class="bar">
+
+                            <div class="fill fill-40"></div>
+
+                        </div>
+
+
+
+                    </div>
+
+
+
+                    <!-- CYBER -->
+
+                    <div class="skill-column">
+
+
+
+                        <h3> Cybersécurité & Divers</h3>
+
+
+
+                        <div class="skill">
+
+                            <span>SecNumAcadémie certificat (MOOC)</span>
+
+                            <span>Avancé</span>
+
+                        </div>
+
+
+
+                        <div class="bar">
+
+                            <div class="fill fill-100"></div>
+
+                        </div>
+
+
+
+                        <div class="skill">
+
+                            <span>Audit IT</span>
+
+                            <span>Débutante</span>
+
+                        </div>
+
+
+
+                        <div class="bar">
+
+                            <div class="fill fill-40"></div>
+
+                        </div>
+
+
+
+                        <div class="skill">
+
+                            <span>Suite Office</span>
+
+                            <span>Avancé</span>
+
+                        </div>
+
+
+
+                        <div class="bar">
+
+                            <div class="fill fill-100"></div>
+
+                        </div>
+
+
+
+                        <div class="skill">
+
+                            <span>Montage vidéo (Davinci Resolve)</span>
+
+                            <span>Intermédiaire</span>
+
+                        </div>
+
+
+
+                        <div class="bar">
+
+                            <div class="fill fill-70"></div>
+
+                        </div>
+
+
+
+                    </div>
+
+
+
+                </div>
+
+                <!-- BOUTON TABLEAU DE SYNTHÈSE -->
+                <div class="synthese-link">
+                    <a href="document/Epreuve-E5-Tableau_de_synthese.xlsx" target="_blank">
+                        📊 Voir le tableau de synthèse E5
+                    </a>
+                </div>
+
+
+
+            </section>
+            <style>
+                .synthese-link {
+                    text-align: center;
+                    margin-top: 50px;
+                }
+
+                .synthese-link a {
+                    display: inline-block;
+                    padding: 15px 35px;
+                    background: rgba(0, 229, 255, 0.12);
+                    border: 1px solid #00e5ff;
+                    border-radius: 30px;
+                    color: white;
+                    font-size: 20px;
+                    font-weight: 600;
+                    text-decoration: none;
+                    transition: all 0.3s ease;
+                    box-shadow: 0 0 15px rgba(0, 229, 255, 0.3);
+                }
+
+                .synthese-link a:hover {
+                    background: #00e5ff;
+                    color: #071722;
+                    transform: translateY(-3px);
+                    box-shadow: 0 0 25px rgba(0, 229, 255, 0.8);
+                }
+
+                #competences {
+
+                    color: #fff;
+
+                    max-width: 1400px;
+
+                    margin: auto;
+
+                    padding: 50px 60px;
+
+                }
+
+
+
+                .title {
+
+                    font-size: 50px;
+
+                    font-weight: 500;
+
+                    margin-bottom: 30px;
+
+                    color: white;
+
+                }
+
+
+
+                .top-grid {
+
+                    display: grid;
+
+                    grid-template-columns: 1fr 1fr;
+
+                    gap: 30px;
+
+                    margin-bottom: 30px;
+
+                }
+
+
+
+                .info-card {
+
+                    background: #071722;
+
+                    border: 1px solid rgba(255, 255, 255, .1);
+
+                    border-radius: 25px;
+
+                    padding: 25px;
+
+                }
+
+
+
+                .info-card h3 {
+
+                    color: #00e5ff;
+
+                    margin-bottom: 15px;
+
+                    letter-spacing: 2px;
+
+                }
+
+
+
+                .tags {
+
+                    display: flex;
+
+                    flex-wrap: wrap;
+
+                    gap: 10px;
+
+                }
+
+
+
+                .tags span {
+
+                    padding: 15px 20px;
+
+                    border-radius: 30px;
+
+                    border: 1px solid rgba(255, 255, 255, .15);
+
+                    background: rgba(255, 255, 255, .05);
+
+                    color: white;
+
+                    font-size: 18px;
+
+                }
+
+
+
+                .skills-grid {
+
+                    display: grid;
+
+                    grid-template-columns: repeat(2, 1fr);
+
+                    gap: 30px;
+
+                }
+
+
+
+                .skill-column h3 {
+
+                    margin-bottom: 30px;
+
+                    color: white;
+
+                    font-size: 22px;
+
+                }
+
+
+
+                .skill {
+
+                    display: flex;
+
+                    justify-content: space-between;
+
+                    align-items: center;
+
+                    margin-top: 25px;
+
+                    font-size: 18px;
+                    /* taille demandée */
+
+                    color: white;
+
+                }
+
+
+
+                .bar {
+
+                    width: 100%;
+
+                    height: 8px;
+
+                    background: #08333a;
+
+                    border-radius: 20px;
+
+                    margin-top: 10px;
+
+                    overflow: hidden;
+
+                }
+
+
+
+                .fill {
+
+                    height: 100%;
+
+                    border-radius: 20px;
+
+                    background: #00e5ff;
+
+                    box-shadow: 0 0 12px #00e5ff;
+
+                }
+
+
+
+                .fill-40 {
+
+                    width: 40%;
+
+                }
+
+
+
+                .fill-70 {
+
+                    width: 70%;
+
+                }
+
+
+
+                .fill-100 {
+
+                    width: 100%;
+
+                }
+
+
+
+                @media(max-width:900px) {
+
+
+
+                    .skills-grid,
+
+                    .top-grid {
+
+                        grid-template-columns: 1fr;
+
+                    }
+
+
+
+                    .title {
+
+                        font-size: 45px;
+
+                    }
+
+
+
+                    .skill {
+
+                        font-size: 20px;
+
+                    }
+
+                }
+            </style>
+
+            <section id="projets">
+
+                <h2>La veille technologique :</h2>
+
+                <h3 class="subtitle">
+                    Le basculement de Windows Server vers Linux :
+                </h3>
+
+                <!-- BOX CARTE MENTALE -->
+                <div class="mindmap-box">
+
+                    <iframe src="https://gitmind.com/app/docs/mcrw7co8" allowfullscreen>
+                    </iframe>
+
+                </div>
+
+            </section>
+
+            <style>
+                /* SECTION */
+                #projets {
+                    color: white;
+                    text-align: left;
+                    padding: 50px 8%;
+
+                }
+
+                /* SOUS-TITRE */
+                .subtitle {
+                    font-size: 30px;
+                    font-weight: normal;
+                    opacity: 0.85;
+                    margin-bottom: 25px;
+                    text-align: center;
+                }
+
+                /* BOX CARTE MENTALE */
+                .mindmap-box {
+                    width: 100%;
+                    max-width: 1010px;
+                    height: 550px;
+                    margin: auto;
+
+                    background: rgba(255, 255, 255, 0.06);
+                    border: 1px solid rgba(255, 255, 255, 0.15);
+                    border-radius: 20px;
+
+                    overflow: hidden;
+                    backdrop-filter: blur(10px);
+                }
+
+                /* IFRAME */
+                .mindmap-box iframe {
+                    width: 100%;
+                    height: 100%;
+                    border: none;
+                    background: transparent;
+                }
+            </style>
+
+            <section id="contact">
+
+
+                <h2>Pour me contacter :</h2>
+
+                <div class="contact-grid">
+
+                    <a href="mailto:c.selma@email.com" class="contact-box">
+
+                        <div class="icon">
+                            <i class="fa-regular fa-envelope"></i>
+                        </div>
+
+                        <div class="info">
+                            <span>Email</span>
+                            <h3>c.selma@email.com</h3>
+                        </div>
+
+                        <i class="fa-solid fa-arrow-up-right-from-square arrow"></i>
+
+                    </a>
+
+                    <a href="tel:+33712345678" class="contact-box">
+
+                        <div class="icon">
+                            <i class="fa-solid fa-phone"></i>
+                        </div>
+
+                        <div class="info">
+                            <span>Téléphone</span>
+                            <h3>+33 7 12 34 56 78</h3>
+                        </div>
+
+                        <i class="fa-solid fa-arrow-up-right-from-square arrow"></i>
+
+                    </a>
+
+                    <div class="contact-box">
+
+                        <div class="icon">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+
+                        <div class="info">
+                            <span>Localisation</span>
+                            <h3>Paris, France</h3>
+                        </div>
+
+                    </div>
+
+                    <a href="https://linkedin.com/in/selmachabane" target="_blank" class="contact-box">
+
+                        <div class="icon">
+                            <i class="fa-brands fa-linkedin-in"></i>
+                        </div>
+
+                        <div class="info">
+                            <span>LinkedIn</span>
+                            <h3>linkedin.com/in/selmachabane</h3>
+                        </div>
+
+                        <i class="fa-solid fa-arrow-up-right-from-square arrow"></i>
+
+                    </a>
+
+                </div>
+
+            </section>
+
+            <style>
+                #contact {
+
+                    min-height: 100vh;
+                    display: flex;
+                    flex-direction: column;
+                    justify-content: center;
+
+                    padding: 70px 8%;
+                    color: white;
+
+                }
+
+                .section-number {
+
+                    color: #00d8ff;
+                    letter-spacing: 4px;
+                    text-transform: uppercase;
+                    font-size: 10px;
+                    margin-bottom: 15px;
+
+                }
+
+                #contact h2 {
+
+                    font-size: 45px;
+                    margin-bottom: 60px;
+                    font-weight: 700;
+                    max-width: 900px;
+
+                }
+
+                .contact-grid {
+
+                    display: grid;
+                    grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+                    gap: 25px;
+
+                }
+
+                .contact-box {
+
+                    display: flex;
+                    align-items: center;
+
+                    gap: 22px;
+
+                    padding: 25px;
+
+                    background: rgba(10, 22, 35, .75);
+
+                    border: 1px solid rgba(255, 255, 255, .08);
+
+                    border-radius: 22px;
+
+                    text-decoration: none;
+
+                    color: white;
+
+                    transition: .35s;
+
+                    backdrop-filter: blur(10px);
+
+                }
+
+                .contact-box:hover {
+
+                    transform: translateY(-8px);
+
+                    border-color: #00d8ff;
+
+                    box-shadow: 0 15px 40px rgba(0, 0, 0, .35);
+
+                }
+
+                .icon {
+
+                    width: 50px;
+                    height: 50px;
+
+                    border-radius: 18px;
+
+                    background: rgba(0, 216, 255, .08);
+
+                    border: 1px solid rgba(0, 216, 255, .35);
+
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+
+                    color: #00d8ff;
+
+                    font-size: 18px;
+
+                }
+
+                .info {
+
+                    flex: 1;
+
+                }
+
+                .info span {
+
+                    display: block;
+
+                    color: #8fa4b7;
+
+                    text-transform: uppercase;
+
+                    font-size: 10px;
+
+                    letter-spacing: 2px;
+
+                    margin-bottom: 8px;
+
+                }
+
+                .info h3 {
+
+                    font-size: 20px;
+                    font-weight: 600;
+
+                }
+
+                .arrow {
+
+                    font-size: 18px;
+                    color: #bfc9d3;
+
+                    transition: .3s;
+
+                }
+
+                .contact-box:hover .arrow {
+
+                    color: #00d8ff;
+
+                    transform: translate(5px, -5px);
+
+                }
+
+                @media(max-width:900px) {
+
+                    .contact-grid {
+
+                        grid-template-columns: 1fr;
+
+                    }
+
+                    .info h3 {
+
+                        font-size: 20px;
+
+                    }
+
+                    #contact {
+
+                        padding: 60px 25px;
+
+                    }
+
+                }
+            </style>
+
+        </main>
+
+    </div>
+
+    <script>
+
+        const themeBtn = document.getElementById("themeBtn");
+
+        themeBtn.addEventListener("click", () => {
+
+            document.body.classList.toggle("light-mode");
+
+            if (document.body.classList.contains("light-mode")) {
+                localStorage.setItem("theme", "light");
+            } else {
+                localStorage.setItem("theme", "dark");
+            }
+
+        });
+
+        if (localStorage.getItem("theme") === "light") {
+            document.body.classList.add("light-mode");
+        }
+
+        const menus = document.querySelectorAll(".menu");
+
+        menus.forEach(menu => {
+
+            menu.addEventListener("click", () => {
+
+                menus.forEach(m => m.classList.remove("active"));
+
+                menu.classList.add("active");
+
+            });
+
+        });
+
+        const allSections = document.querySelectorAll("section");
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("visible");
+                }
+            });
+        }, {
+            threshold: 0.15
+        });
+
+        allSections.forEach(section => {
+            observer.observe(section);
+        });
+
+    </script>
+
+</body>
+<style>
+    html,
+    body {
+        width: 100%;
+        overflow-x: hidden;
+    }
+
+    /* centre propre de toutes les sections */
+    .main {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    /* empêche les sections de s'étirer sur écran large */
+    section {
+        width: 100%;
+        max-width: 1400px;
+        margin: 0 auto;
+    }
+
+    /* sécurité images */
+    img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    /* amélioration grands écrans */
+    @media (min-width: 1600px) {
+        body {
+            font-size: 18px;
+        }
+
+        section {
+            max-width: 1300px;
+        }
+    }
+
+    /* évite les débordements des blocs flex */
+    * {
+        min-width: 0;
+    }
+</style>
+
+</html>
